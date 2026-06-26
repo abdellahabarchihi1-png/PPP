@@ -1,0 +1,51 @@
+# =============================================================
+#  SENTINEL — .gitignore
+#  Protège tous les fichiers sensibles du dépôt Git
+# =============================================================
+
+# ── Secrets & config locale ───────────────────────────────────
+.env
+*.env.local
+secrets/
+*.pem
+*.key
+*.crt
+firebase.json
+google-credentials.json
+
+# ── Modèles ML (trop lourds pour Git) ────────────────────────
+services/ml/models/*.joblib
+services/ml/models/metadata.json
+models/
+
+# ── Dataset IEEE-CIS (> 500 Mo) ──────────────────────────────
+data/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage*.xml
+dist/
+build/
+*.egg-info/
+
+# ── Node / Frontend ───────────────────────────────────────────
+node_modules/
+frontend/build/
+frontend/.env
+
+# ── Docker ────────────────────────────────────────────────────
+*.log
+
+# ── IDE ───────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
